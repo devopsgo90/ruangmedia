@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>RuangMedia — koleksi pribadi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211922;
+      --muted: #706e68;
+      --paper: #faf9f6;
+      --surface: #fff;
+      --sand: #efeee9;
+      --line: #e6e4dd;
+      --red: #d91e35;
+      --red-dark: #b71429;
+      --green: #286b48;
+      --radius: 20px;
+      font-family: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px; padding: 14px clamp(18px, 5vw, 72px);
+      background: rgba(250,249,246,.92); border-bottom: 1px solid rgba(230,228,221,.85);
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; gap: 11px; align-items: center; text-decoration: none; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--red); color: white; }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-name, .brand-caption { display: block; }
+    .brand-name { font-size: 16px; font-weight: 750; letter-spacing: -.5px; }
+    .brand-caption { margin-top: 1px; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: 1.6px; }
+    .local-pill { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .local-dot { width: 7px; height: 7px; border-radius: 50%; background: #39a66a; box-shadow: 0 0 0 4px rgba(57,166,106,.12); }
+    main { width: min(1480px, 100%); margin: 0 auto; padding: 40px clamp(18px, 5vw, 72px) 72px; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 10px 0 30px; }
+    .eyebrow { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; font-size: clamp(34px, 5vw, 58px); letter-spacing: -2.8px; line-height: 1.02; }
+    .intro-copy { max-width: 580px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .count-stack { display: flex; gap: 10px; flex-shrink: 0; }
+    .count { min-width: 88px; padding: 12px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .count strong { display: block; font-size: 19px; letter-spacing: -.6px; }
+    .count span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .upload-panel { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; align-items: stretch; padding: 22px; margin: 30px 0 38px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; }
+    .upload-copy { display: flex; align-items: flex-start; gap: 14px; }
+    .upload-symbol { display: grid; place-items: center; flex: 0 0 44px; height: 44px; color: var(--red); background: #fff0f1; border-radius: 15px; }
+    .upload-symbol svg { width: 21px; }
+    .upload-copy h2 { margin: 1px 0 5px; font-size: 16px; letter-spacing: -.4px; }
+    .upload-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .upload-controls { display: grid; gap: 10px; align-content: center; }
+    .album-input { width: 100%; min-width: 0; padding: 10px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 13px; outline: none; font-size: 12px; }
+    .album-input:focus, .search-input:focus, select:focus { border-color: #bf6471; box-shadow: 0 0 0 3px rgba(217,30,53,.1); }
+    .upload-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border: 0; border-radius: 14px; background: var(--red); color: white; font-size: 12px; font-weight: 750; cursor: pointer; transition: background .16s, transform .16s; }
+    .upload-button:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .upload-button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .drop-zone { display: flex; min-height: 83px; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 0 58px; padding: 12px 15px; background: #fcfbf8; border: 1px dashed #d7d4cb; border-radius: 16px; cursor: pointer; transition: border-color .16s, background .16s; }
+    .drop-zone:hover, .drop-zone.is-over { border-color: var(--red); background: #fff8f7; }
+    .drop-text strong { display: block; font-size: 12px; }
+    .drop-text span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .choose-button { flex-shrink: 0; padding: 8px 12px; border-radius: 11px; background: var(--sand); font-size: 11px; font-weight: 700; }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .flash { margin: 0 0 20px; padding: 12px 15px; border: 1px solid #cae6d5; border-radius: 14px; background: #eff8f2; color: var(--green); font-size: 13px; }
+    .library-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 20px; }
+    .library-title { display: flex; align-items: baseline; gap: 10px; }
+    .library-title h2 { margin: 0; font-size: 21px; letter-spacing: -.8px; }
+    .library-title span { color: var(--muted); font-size: 11px; }
+    .filters { display: flex; align-items: center; gap: 8px; }
+    .search-input, .filters select { height: 38px; padding: 0 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; outline: none; font-size: 11px; }
+    .search-input { width: min(225px, 25vw); }
+    .filters select { max-width: 145px; }
+    .filter-submit { height: 38px; padding: 0 13px; color: white; background: var(--ink); border: 0; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .filter-submit:hover { background: #403743; }
+    .media-grid { columns: 4 220px; column-gap: 18px; }
+    .media-card { display: inline-block; width: 100%; margin: 0 0 18px; overflow: hidden; vertical-align: top; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; break-inside: avoid; transition: transform .18s, border-color .18s; }
+    .media-card:hover { transform: translateY(-3px); border-color: #d2cfc5; }
+    .visual { display: block; overflow: hidden; background: #efeee9; }
+    .visual img, .visual video { display: block; width: 100%; max-height: 480px; object-fit: cover; }
+    .visual img { height: auto; min-height: 120px; }
+    .visual video { background: #211922; }
+    .media-info { padding: 13px 14px 14px; }
+    .media-title { overflow-wrap: anywhere; margin: 0; font-size: 13px; font-weight: 720; line-height: 1.4; }
+    .media-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; color: var(--muted); font-size: 10px; }
+    .album-chip { overflow: hidden; max-width: 65%; padding: 5px 8px; color: #655e59; background: #f4f2ed; border-radius: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .manage-details { margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line); }
+    .manage-details summary { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; list-style: none; }
+    .manage-details summary::-webkit-details-marker { display: none; }
+    .manage-details summary::after { content: "+"; color: var(--red); font-size: 16px; line-height: 1; }
+    .manage-details[open] summary::after { content: "−"; }
+    .manage-panel { display: grid; gap: 10px; padding-top: 11px; }
+    .rename-form label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; }
+    .rename-form label span { color: #96928b; }
+    .rename-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .rename-input { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 10px; outline: none; font-size: 11px; }
+    .rename-input:focus { border-color: #bf6471; box-shadow: 0 0 0 3px rgba(217,30,53,.1); }
+    .manage-button { padding: 8px 9px; border: 0; border-radius: 10px; background: var(--sand); color: var(--ink); font-size: 10px; font-weight: 750; cursor: pointer; }
+    .manage-button:hover { background: #e4e1d8; }
+    .delete-form { margin: 0; }
+    .delete-button { width: 100%; padding: 8px 10px; border: 1px solid #f0d5d6; border-radius: 10px; background: #fff6f6; color: #b71429; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .delete-button:hover { background: #ffebec; }
+    .empty { padding: 58px 20px; text-align: center; background: var(--surface); border: 1px dashed #d7d4cb; border-radius: 22px; }
+    .empty-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; color: var(--red); background: #fff0f1; border-radius: 19px; }
+    .empty h3 { margin: 0 0 7px; font-size: 17px; }
+    .empty p { max-width: 390px; margin: 0 auto; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .footnote { padding-top: 28px; color: var(--muted); text-align: center; font-size: 10px; }
+    @media (max-width: 860px) {
+      .intro { align-items: flex-start; flex-direction: column; }
+      .upload-panel { grid-template-columns: 1fr; }
+      .upload-controls { grid-template-columns: minmax(0, 1fr) 190px; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 17px; }
+      main { padding: 27px 16px 48px; }
+      .local-pill { font-size: 0; }
+      .count-stack { width: 100%; }
+      .count { flex: 1; }
+      .upload-panel { padding: 17px; gap: 14px; }
+      .drop-zone { margin-left: 0; }
+      .upload-controls { grid-template-columns: 1fr; }
+      .library-bar { align-items: flex-start; flex-direction: column; }
+      .filters { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+      .search-input { width: 100%; grid-column: 1 / -1; }
+      .filters select { max-width: none; width: 100%; }
+      .filter-submit { width: 100%; }
+      .media-grid { columns: 2 145px; column-gap: 11px; }
+      .media-card { margin-bottom: 11px; border-radius: 15px; }
+      .media-info { padding: 10px; }
+      .media-title { font-size: 11px; }
+      .media-meta { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="RuangMedia beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/><path d="M7 3v2m5-2v2m5-2v2"/></svg>
+      </span>
+      <span><span class="brand-name">RuangMedia</span><span class="brand-caption">KOLEKSI PRIBADI</span></span>
+    </a>
+    <div class="local-pill"><span class="local-dot"></span> Tersimpan di perangkat ini</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">Video, foto, cerita</div>
+        <h1>Kenangan dalam<br> satu ruang.</h1>
+        <p class="intro-copy">Perpustakaan media pribadi untuk video dan foto. Unggah, kelompokkan ke album, lalu nikmati kembali kapan saja — tersimpan di penyimpanan lokal Anda.</p>
+      </div>
+      <div class="count-stack" aria-label="Ringkasan koleksi">
+        <div class="count"><strong>{{ counts.total }}</strong><span>semua media</span></div>
+        <div class="count"><strong>{{ counts.videos }}</strong><span>video</span></div>
+        <div class="count"><strong>{{ counts.photos }}</strong><span>foto</span></div>
+      </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="flash" role="status">{{ message }}</div>{% endfor %}
+    {% endwith %}
+
+    <section class="upload-panel" aria-labelledby="upload-heading">
+      <div>
+        <div class="upload-copy">
+          <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+          <div><h2 id="upload-heading">Tambahkan ke koleksi</h2><p>Foto: JPG, PNG, GIF, WebP, AVIF · Video: MP4, M4V, WebM, OGV · Maksimum 2 GB per unggahan.</p></div>
+        </div>
+        <label class="drop-zone" id="drop-zone" for="files">
+          <span class="drop-text"><strong id="file-label">Pilih atau seret file ke sini</strong><span id="file-hint">Bisa pilih beberapa file sekaligus.</span></span>
+          <span class="choose-button">Pilih file</span>
+        </label>
+      </div>
+      <form class="upload-controls" action="/upload" method="post" enctype="multipart/form-data" id="upload-form">
+        <input class="file-input" id="files" type="file" name="files" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/ogg,.m4v,.ogv" multiple required>
+        <input class="album-input" type="text" name="album" maxlength="80" placeholder="Nama album (opsional)">
+        <button class="upload-button" id="upload-button" type="submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          Simpan media
+        </button>
+      </form>
+    </section>
+
+    <section aria-labelledby="library-heading">
+      <div class="library-bar">
+        <div class="library-title"><h2 id="library-heading">Koleksi Anda</h2><span>{{ items|length }} ditampilkan</span></div>
+        <form class="filters" action="/" method="get">
+          <input class="search-input" type="search" name="q" value="{{ query }}" placeholder="Cari nama atau album…" aria-label="Cari media">
+          <select name="type" aria-label="Jenis media">
+            <option value="" {% if not selected_type %}selected{% endif %}>Semua media</option>
+            <option value="video" {% if selected_type == 'video' %}selected{% endif %}>Video saja</option>
+            <option value="photo" {% if selected_type == 'photo' %}selected{% endif %}>Foto saja</option>
+          </select>
+          <select name="album" aria-label="Filter album">
+            <option value="" {% if not selected_album %}selected{% endif %}>Semua album</option>
+            {% for album_name in albums %}<option value="{{ album_name }}" {% if selected_album == album_name %}selected{% endif %}>{{ album_name }}</option>{% endfor %}
+          </select>
+          <button class="filter-submit" type="submit">Cari</button>
+        </form>
+      </div>
+
+      {% if items %}
+        <div class="media-grid">
+          {% for item in items %}
+            <article class="media-card">
+              {% if item['media_type'] == 'photo' %}
+                <a class="visual" href="{{ url_for('media_file', media_id=item['id']) }}" target="_blank" rel="noreferrer" aria-label="Buka foto {{ item['original_name'] }}">
+                  <img src="{{ url_for('media_file', media_id=item['id']) }}" alt="{{ item['original_name'] }}" loading="lazy">
+                </a>
+              {% else %}
+                <div class="visual"><video src="{{ url_for('media_file', media_id=item['id']) }}" controls preload="metadata" playsinline aria-label="Putar {{ item['original_name'] }}"></video></div>
+              {% endif %}
+              <div class="media-info">
+                <p class="media-title" title="{{ item['original_name'] }}">{{ item['original_name'] }}</p>
+                <div class="media-meta"><span class="album-chip">{{ item['album'] }}</span><span>
+                  {% if item['size_bytes'] < 1024 %}{{ item['size_bytes'] }} B{% elif item['size_bytes'] < 1048576 %}{{ '%.1f'|format(item['size_bytes'] / 1024) }} KB{% elif item['size_bytes'] < 1073741824 %}{{ '%.1f'|format(item['size_bytes'] / 1048576) }} MB{% else %}{{ '%.2f'|format(item['size_bytes'] / 1073741824) }} GB{% endif %}
+                </span></div>
+                <details class="manage-details">
+                  <summary>Kelola file</summary>
+                  <div class="manage-panel">
+                    <form class="rename-form" action="{{ url_for('rename_media', media_id=item['id']) }}" method="post">
+                      <label for="rename-{{ item['id'] }}">Nama baru <span>(ekstensi tetap)</span></label>
+                      <div class="rename-row">
+                        <input class="rename-input" id="rename-{{ item['id'] }}" type="text" name="name" value="{{ item['original_name'].rsplit('.', 1)[0] }}" maxlength="240" required>
+                        <button class="manage-button" type="submit">Simpan</button>
+                      </div>
+                    </form>
+                    <form class="delete-form" action="{{ url_for('delete_media', media_id=item['id']) }}" method="post" onsubmit="return confirm('Hapus file ini secara permanen? Tindakan ini tidak dapat dibatalkan.');">
+                      <button class="delete-button" type="submit">Hapus file</button>
+                    </form>
+                  </div>
+                </details>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">
+          <div class="empty-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/><path d="M7 3v2m5-2v2m5-2v2"/></svg></div>
+          {% if query or selected_type or selected_album %}<h3>Belum ada yang cocok</h3><p>Coba ubah kata pencarian atau filter. Media yang tersimpan tetap ada di koleksi Anda.</p>
+          {% else %}<h3>Koleksi Anda masih kosong</h3><p>Mulai dengan mengunggah foto atau video. File disimpan di volume Docker lokal dan tetap ada saat aplikasi dimulai ulang.</p>{% endif %}
+        </div>
+      {% endif %}
+    </section>
+    <div class="footnote">RuangMedia berjalan lokal. File media tidak dikirim ke layanan cloud.</div>
+  </main>
+  <script>
+    const input = document.getElementById('files');
+    const zone = document.getElementById('drop-zone');
+    const label = document.getElementById('file-label');
+    const hint = document.getElementById('file-hint');
+    const form = document.getElementById('upload-form');
+    const submit = document.getElementById('upload-button');
+    function showFiles(files) {
+      if (!files || !files.length) { label.textContent = 'Pilih atau seret file ke sini'; hint.textContent = 'Bisa pilih beberapa file sekaligus.'; return; }
+      const count = files.length;
+      label.textContent = count === 1 ? files[0].name : `${count} file dipilih`;
+      hint.textContent = Array.from(files).slice(0, 3).map(file => file.name).join(' · ') + (count > 3 ? ` · +${count - 3} lainnya` : '');
+    }
+    input.addEventListener('change', () => showFiles(input.files));
+    for (const eventName of ['dragenter', 'dragover']) zone.addEventListener(eventName, event => { event.preventDefault(); zone.classList.add('is-over'); });
+    for (const eventName of ['dragleave', 'drop']) zone.addEventListener(eventName, event => { event.preventDefault(); zone.classList.remove('is-over'); });
+    zone.addEventListener('drop', event => { if (event.dataTransfer.files.length) { input.files = event.dataTransfer.files; showFiles(input.files); } });
+    form.addEventListener('submit', () => { submit.disabled = true; submit.textContent = 'Menyimpan…'; });
+  </script>
+</body>
+</html>
